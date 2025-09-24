@@ -1,16 +1,22 @@
+import type { FC } from "react";
 import { Route, Routes } from "react-router";
+import Main from "./pages/Main";
+import Auth from "./pages/Auth";
+import Profile from "./pages/Profile";
+import Project from "./pages/Project";
+import NotFound from "./pages/NotFound";
 
 import "./App.css";
 
-const App = () => {
+const App: FC = () => {
   return (
     <Routes>
-      <Route path="/" element={<div>Main</div>} />
-      <Route path="/auth" element={<div>Auth</div>} />
-      <Route path="/profile" element={<div>Profile</div>} />
-      <Route path="/dashboard" element={<div>Dashboard</div>} />
-      <Route path="/project/:projectId" element={<div>Project</div>} />
-      <Route path="*" element={<div>404</div>} />
+      <Route path="/" element={<Main />} />
+      <Route path="/auth" element={<Auth />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/dashboard" element={<Main />} />
+      <Route path="/project/:projectId" element={<Project />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };
